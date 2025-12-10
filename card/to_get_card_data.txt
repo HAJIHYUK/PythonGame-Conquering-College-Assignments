@@ -1,0 +1,43 @@
+    get_all_cards()
+        """
+        모든 Card 객체를 리스트로 반환합니다.
+        """
+    get_card_by_id(card_id: str)
+        """
+        ID를 사용하여 특정 Card 객체를 반환합니다.
+        """
+    get_card_by_id(card_id).[name,cost,card_id...]
+        """
+        특정 id의 card객체의 세부 항목 데이터 가져오기
+        """
+    card_instances.get(instance_id).[card_id,name,upgrade_level,modifier]
+        """
+        4가지 데이터 중 한가지를 instance_id를 통해 가져옵니다.
+        instance_id는 현재 플레이어의 덱 안에 있는 카드를 정의하기 위한 번호(int)입니다.
+        """
+
+    card_inf(instance_id: int = None):
+        """
+        카드의 정보를 리스트 형태로 불러옵니다.
+        이름(str)[0], 비용(int)[1], 설명(str)[2], 희귀도(str)[3], 속성(불/독)(str)[4],
+        강화 배율(int)[5], 강화 단계(int)[6],강화 배율*강화 단계(float)[7],
+        이미지 경로(str)[8], 희귀도(파일경로)(str)[9]
+        """
+    random_card_rarity(rarity:str="common", count:int=1):
+        """
+        특정 희귀도의 카드 중 랜덤으로 뽑아옵니다.
+        기본 common, 1
+        뽑아온 랜덤 카드는 card_id(str)의 리스트 형태로 제공됩니다.
+        """
+    random_card_rarity(card_manager.get_card_by_id(card_id).rarity, 3)
+        """
+        card_id의 레어도와 같은 레어도의 카드를 무작위로 3장 가져오기(중복 있음)
+        """
+
+    #덱 안에있는 카드의 레어도와 같은 무작위 카드를 불러오고 싶을 경우
+    deck_manager.random_card_rarity(deck_manager.card_manager.get_card_by_id(deck_manager.card_instances.get(instance_id)).rarity)
+        """
+        다른 파일에서
+        덱 안에 있는 특정 instance_id를 가진 카드에서
+        id를 가져와 rarity데이터를 가져오는 방법
+        """

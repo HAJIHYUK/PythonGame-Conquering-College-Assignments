@@ -1,0 +1,42 @@
+{
+  "player": {
+    "attack_power": 0,
+    "defense": 10,
+    "gold": 510,
+    "extra_lives": 0,
+    "base_max_mp": 10,
+    "mp_override_max": 0,
+    "mp_override_rounds_left": 0,
+    "max_hp": 120,
+    "hp": 120,
+    "deck": [
+      "c001",
+      "c001",
+      "c001",
+      "c001",
+      "c001",
+      "c003",
+      "c003",
+      "c003",
+      "c006",
+      "c006",
+      "c002"
+    ],
+    "inventory": {
+      "hp_potion": 1,
+      "strength_potion": 2,
+      "shield_potion": 1
+    },
+    "relics": [
+      "free_meal_pass"
+    ],
+    "card_mp_cost_reduction": 0
+  },
+  "stage": {
+    "current_round": 2,
+    "total_rounds": 10,
+    "background": "bg_classroom.png",
+    "round_type": "NORMAL"
+  },
+  "save_file": "stage\\data\\stage_save.json"
+}

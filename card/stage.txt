@@ -1,0 +1,73 @@
+stage에서 상점을 만드는 것으로 알고있습니다.
+상점에서 카드를 추가할 때 사용하는 함수입니다.
+
+#import해야하는 목록
+from card.model.Deck_Template import DeckManager 
+from card.data.Card_Loading import CardManager
+
+#__init__에 추가
+def __init__(self, card_manager: CardManager, deck_manager: DeckManager):
+    self.card_manager = card_manager
+    self.deck_manager = deck_manager
+
+# 상점에서의 구매
+def buy_card(self, card_id: str, cost: int):        # cost는 따로 지정되어있지 않습니다. 
+    # 1. (가정) 플레이어가 돈이 충분한지 확인         # rarity를 통해 희귀도에 따라 값이 변하는것이 편할 것입니다.
+    # ...                                           # card_manager.get_card_by_id(card_id).rarity 로 가져올 수 있습니다.
+    
+    # 2. 카드 정보를 CardManager에서 가져와 UI에 표시하거나 확인
+    card_info = self.card_manager.get_card_by_id(card_id)
+    
+    # 3. DeckManager를 통해 플레이어의 마스터 덱에 카드를 추가
+    if card_info:
+        self.deck_manager.add_cards_to_master_deck([card_id])
+        print(f"{card_info.name} 카드를 구매했습니다.")
+        # ... 돈 차감 로직 ...
+
+# 카드 추가 / 제거
+add_cards_to_master_deck(card_ids: List[str])
+remove_cards_from_master_deck(card_ids: List[str])
+
+# 현재 가진 카드 조회
+def get_master_deck_card_objects(self) -> List['NewCard']:
+    """
+    [외부] 마스터 덱에 포함된 모든 카드 ID에 해당하는 NewCard 객체 리스트를 반환합니다.
+    """
+    return [self.card_manager.get_card_by_id(card_id) 
+            for card_id in self.master_deck_ids 
+            if self.card_manager.get_card_by_id(card_id)]
+# 예시
+# DeckManager 인스턴스가 player_deck_manager라고 가정
+player_deck_manager = DeckManager(card_manager)
+
+# 1. 플레이어가 상점에서 'C005' 카드 1장과 'C006' 카드 2장 구매
+cards_to_buy = ['c005', 'c006', 'c006']
+player_deck_manager.add_cards_to_master_deck(cards_to_buy)
+
+# 2. 플레이어가 컬렉션 화면에서 'C001' 카드 3장을 분해/판매
+cards_to_sell = ['c001', 'c001', 'c001']
+removed_list = player_deck_manager.remove_cards_from_master_deck(cards_to_sell)
+
+print(f"\n성공적으로 판매된 카드 ID 목록: {removed_list}")
+
+
+#카드의 데이터가 필요하다면 그 과정은 아래와 같습니다.
+#데이터를 가져오는 식
+self.card_manager.get_card_by_id(card_id).속성명 
+
+card_info =card_manager.get_card_by_id(card_id)  #이것을 사용해서
+self.card_info.name                              #이와같이 간소화 하는 것을 추천드립니다.
+
+#데이터의 목록은 다음과 같습니다.
+card_id : id(c001 등)
+name : 이름
+cost : 비용
+card_type : 카드의 타입(skill, attack, defence 등)
+power : 위력
+description : 카드의 설명
+target : 타겟
+attribute : 불,독과같은 속성(사용 안할 예정)
+rarity : 희귀도
+image_path : 자동으로 card/data/cards/c001.png 등으로 설정됩니다. 이미지 경로가 바뀌었다면 말해주세요
+upgrade_to : 업그레이드 시 카드 id
+degrade_to : 다운그레이드 시 카드 id(사용 안할 예정)

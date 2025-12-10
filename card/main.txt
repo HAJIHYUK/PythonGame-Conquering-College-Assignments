@@ -1,0 +1,85 @@
+# 카드 로딩을 위해 main에 추가하여 실행시키세요.
+manager = CardManager()
+manager._load_cards() / manager.reset_cards_to_initial_data() #전자는 id가 없는것만 후자는 있던 없던 전체리셋
+all_cards = manager.get_all_cards()
+print(f"총 {len(all_cards)}장의 카드를 로드했습니다.")
+
+# 테스팅 용 코드
+# 0. 필수 모듈 임포트
+import sys
+import os
+# (경로 설정이 복잡할 경우, 프로젝트 루트 폴더를 sys.path에 추가하는 작업이 필요할 수 있습니다.)
+
+# 1. 모델 및 서비스 클래스 임포트
+from battle.model.player_model import Player
+from battle.model.monster_model import Monster
+from card.data.Card_Loading import CardManager
+from card.model.Deck_Template import DeckManager
+from card.service.Card_Service import CardService 
+# from stage.monster_manager import MonsterManager # 몬스터 로딩을 위한 Manager가 필요하다고 가정
+
+# 2. 테스트 환경 설정 함수
+def setup_test_environment():
+    # A. 데이터 매니저 초기화 (cards.json 로드)
+    # card_manager = CardManager(json_file_path='path/to/cards.json') 
+    card_manager = CardManager() 
+    
+    # B. 플레이어 및 몬스터 모델 생성
+    # 플레이어: HP 500, MP 3으로 시작
+    player = Player(max_hp=500, max_mp=3) 
+    # 몬스터 (M001 전공책: HP 100) 생성 
+    # (실제 로드 로직을 생략하고 더미 데이터로 직접 모델 생성)
+    monster_data = {"id": "M001", "name": "전공책", "max_hp": 100, "actions": []}
+    monster = Monster(monster_data['id'], monster_data['name'], monster_data['max_hp'], monster_data['actions'])
+    
+    # C. 덱 매니저 및 서비스 초기화
+    deck_manager = DeckManager(card_manager=card_manager)
+    card_service = CardService(card_manager=card_manager, deck_manager=deck_manager)
+    
+    # D. 플레이어 덱 준비 (DeckManager에 C001, C003 카드 인스턴스 3장 추가)
+    deck_manager.append_cards(['c001', 'c001', 'c003'])
+    
+    # E. 강화 테스트용 카드 강화 (첫 번째 카드(인스턴스 ID 1)를 레벨 1로 강화 가정)
+    deck_manager.upgrade_card(instance_id=1) 
+    
+    # F. 전투 시작 및 드로우 (손패 3장 뽑기)
+    deck_manager.start_battle()
+    deck_manager.draw_card(3)
+    
+    return player, monster, deck_manager, card_service
+
+def run_card_test(player, monster, deck_manager, card_service):
+    print("--- 테스트 시나리오 시작 ---")
+    
+    # 현재 손패의 인스턴스 ID 확인
+    hand_cards = deck_manager.get_hand_cards()
+    # 첫 번째 카드를 사용한다고 가정 (인스턴스 ID를 가져옴)
+    if not hand_cards:
+        print("손패가 비어 테스트를 진행할 수 없습니다.")
+        return
+        
+    instance_id_to_use = hand_cards[0][0] # (인스턴스 ID, NewCard, dict) 튜플에서 ID 추출
+    
+    # 1. 벼락치기(공격) 카드 사용 테스트 (C001)
+    print(f"\n[1. 공격 카드 사용 테스트 - 인스턴스 ID: {instance_id_to_use}]")
+    result = card_service.use_card(instance_id_to_use, player, monster)
+    print(f"사용 결과: {result}")
+    
+    # 덱 매니저 업데이트 확인 (손패에서 버려진 카드로 이동)
+    deck_manager.play_card(instance_id_to_use)
+    
+    # 2. 플레이어/몬스터 상태 확인
+    print(player) # 플레이어 상태 (MP 변화 등)
+    print(monster) # 몬스터 상태 (HP 변화 등)
+    print(deck_manager) # 덱 상태 (손패/버린 카드 변화)
+
+# 3. 테스트 실행
+if __name__ == "__main__":
+    player, monster, deck_manager, card_service = setup_test_environment()
+    run_card_test(player, monster, deck_manager, card_service)
+    run_card_test(player, monster, deck_manager, card_service)
+    run_card_test(player, monster, deck_manager, card_service)
+    run_card_test(player, monster, deck_manager, card_service)
+
+
+

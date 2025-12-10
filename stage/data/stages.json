@@ -1,0 +1,181 @@
+{
+  "rounds": [
+    {
+      "id": 1,
+      "monster_id": "textbook_1",
+      "name": "1학년 전공책: 컴공 입문",
+      "monster_type": "TEXTBOOK",
+      "round_type": "NORMAL",
+      "bg": "bg_classroom.png",
+      "hp": 50,
+      "atk": 20,
+      "def": 20,
+      "actions": [
+        { "type": "attack", "value": 7 },
+        { "type": "attack", "value": 12 },
+        { "type": "defense", "value": 15 }
+      ]
+    },
+    {
+      "id": 2,
+      "monster_id": "textbook_2",
+      "name": "2학년 전공책: 자료구조의 악몽",
+      "monster_type": "TEXTBOOK",
+      "round_type": "NORMAL",
+      "bg": "bg_classroom.png",
+      "hp": 60,
+      "atk": 18,
+      "def": 15,
+      "actions": [
+        { "type": "attack", "value": 6 },
+        { "type": "attack", "value": 10 },
+        { "type": "defense", "value": 12 }
+      ]
+    },
+    {
+      "id": 3,
+      "monster_id": "textbook_3",
+      "name": "3학년 전공책: 운영체제 지옥",
+      "monster_type": "TEXTBOOK",
+      "round_type": "NORMAL",
+      "bg": "bg_classroom.png",
+      "hp": 70,
+      "atk": 16,
+      "def": 15,
+      "actions": [
+        { "type": "attack", "value": 5 },
+        { "type": "attack", "value": 8 },
+        { "type": "defense", "value": 10 }
+      ]
+    },
+    {
+      "id": 4,
+      "monster_id": "textbook_4",
+      "name": "3학년 전공책(심화): 알고리즘 대참사",
+      "monster_type": "TEXTBOOK",
+      "round_type": "NORMAL",
+      "bg": "bg_classroom.png",
+      "hp": 80,
+      "atk": 14,
+      "def": 10,
+      "actions": [
+        { "type": "attack", "value": 4 },
+        { "type": "attack", "value": 7 },
+        { "type": "buff", "buff_type": "strength", "value": 1 }
+      ]
+    },
+    {
+      "id": 5,
+      "monster_id": "mid_boss_001",
+      "name": "조교님",
+      "monster_type": "MID_BOSS",
+      "round_type": "MID_BOSS",
+      "bg": "bg_convenience_store.png",
+      "hp": 500,
+      "atk": 15,
+      "def": 20,
+      "actions": [
+        { "type": "attack", "value": 5 },
+        { "type": "attack", "value": 10 },
+        { "type": "defense", "value": 15 },
+        { "type": "buff", "buff_type": "strength", "value": 3 }
+      ]
+    },
+    {
+      "id": 6,
+      "monster_id": "textbook_5",
+      "name": "1학년 전공책(심화): 미친 기말 범위",
+      "monster_type": "TEXTBOOK",
+      "round_type": "NORMAL",
+      "bg": "bg_classroom.png",
+      "hp": 90,
+      "atk": 12,
+      "def": 10,
+      "actions": [
+        { "type": "attack", "value": 4 },
+        { "type": "defense", "value": 8 }
+      ]
+    },
+    {
+      "id": 7,
+      "monster_id": "textbook_6",
+      "name": "2학년 전공책(심화): 알고리즘 대참사",
+      "monster_type": "TEXTBOOK",
+      "round_type": "NORMAL",
+      "bg": "bg_classroom.png",
+      "hp": 100,
+      "atk": 11,
+      "def": 9,
+      "actions": [
+        { "type": "attack", "value": 4 },
+        { "type": "attack", "value": 7 },
+        { "type": "buff", "buff_type": "strength", "value": 1 }
+      ]
+    },
+    {
+      "id": 8,
+      "monster_id": "textbook_7",
+      "name": "3학년 전공책(심화): 동아리방 소파",
+      "monster_type": "TEXTBOOK",
+      "round_type": "NORMAL",
+      "bg": "bg_classroom.png",
+      "hp": 110,
+      "atk": 10,
+      "def": 8,
+      "actions": [
+        { "type": "attack", "value": 5 },
+        { "type": "defense", "value": 9 }
+      ]
+    },
+    {
+      "id": 9,
+      "monster_id": "textbook_8",
+      "name": "3학년 전공책(심화): 컴퓨터 네트워크 지옥",
+      "monster_type": "TEXTBOOK",
+      "round_type": "NORMAL",
+      "bg": "bg_classroom.png",
+      "hp": 120,
+      "atk": 10,
+      "def": 8,
+      "actions": [
+        { "type": "attack", "value": 3 },
+        { "type": "attack", "value": 6 },
+        { "type": "defense", "value": 10 }
+        
+      ]
+    },
+    {
+      "id": 10,
+      "monster_id": "final_boss_001",
+      "name": "졸업 심사 교수님",
+      "monster_type": "FINAL_BOSS",
+      "round_type": "FINAL_BOSS",
+      "bg": "bg_lab.png",
+      "hp": 1000,
+      "atk": 25,
+      "def": 50,
+      "actions": [
+        { "type": "attack", "value": 10 },
+        { "type": "attack", "value": 20 },
+        { "type": "defense", "value": 30 },
+        { "type": "buff", "buff_type": "strength", "value": 5 },
+        { "type": "debuff", "buff_type": "vulnerable", "value": 5 }
+      ]
+    }
+  ],
+  "epic_monsters": [
+    {
+      "monster_id": "coffee_truck_epic",
+      "name": "에픽 몬스터: 커피차",
+      "monster_type": "EPIC",
+      "round_type": "NORMAL",
+      "bg": "inherit",
+      "hp": 50,
+      "atk": 5,
+      "def": 0,
+      "actions": [
+        { "type": "attack", "value": 5 }
+      ]
+    }
+  ]
+}

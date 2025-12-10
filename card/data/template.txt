@@ -1,0 +1,14 @@
+,{
+    "card_id": "",
+    "name": "",
+    "cost": ,
+    "card_type": "",
+    "value": ,
+    "description": "",
+    "target": "",
+    "attribute": "",
+    "rarity": "",
+    "image_path": "data/cards/c.png"
+  }
+
+"c006": NewCard("c006","",,"",,"","","","").to_json_data(),

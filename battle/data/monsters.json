@@ -1,0 +1,21 @@
+[
+  {
+    "id": "m001",
+    "name": "쪽지 시험",
+    "hp": 15,
+    "actions": [
+      { "type": "attack", "value": 5 },
+      { "type": "defense", "value": 3 }
+    ]
+  },
+  {
+    "id": "m002",
+    "name": "팀플 조별 과제",
+    "hp": 40,
+    "actions": [
+      { "type": "attack", "value": 8 },
+      { "type": "buff", "buff_type": "strength", "value": 2 },
+      { "type": "debuff", "buff_type": "vulnerable", "value": 1 }
+    ]
+  }
+]
